@@ -1,0 +1,9 @@
+# Enable Bzlmod (default in Bazel 7+, explicit for clarity)
+common --enable_bzlmod
+
+# Modern C++23 by default for all C++ targets
+build --cxxopt=-std=c++23
+build --host_cxxopt=-std=c++23
+
+# Show test errors immediately
+test --test_output=errors

@@ -1,0 +1,34 @@
+module(
+    name = "cpplove",
+    version = "0.1.0",
+)
+
+# --- C / C++ ---
+bazel_dep(name = "rules_cc", version = "0.2.31")
+
+# --- Rust ---
+bazel_dep(name = "rules_rust", version = "0.75.0")
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+)
+use_repo(rust, "rust_toolchains")
+register_toolchains("@rust_toolchains//:all")
+
+# --- Python ---
+bazel_dep(name = "rules_python", version = "2.5.1")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    python_version = "3.12",
+)
+
+# --- JavaScript / TypeScript ---
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
+
+# --- Functional / Haskell ---
+# rules_haskell 1.0 currently fails on Bazel 8.5.0 (loads removed get_cpu_value).
+# Uncomment once a Bazel 8.5+ compatible rules_haskell version is on BCR:
+# bazel_dep(name = "rules_haskell", version = "1.0")

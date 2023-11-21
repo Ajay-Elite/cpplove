@@ -1,0 +1,74 @@
+name: "Arena Issue: Challenge or Suggestion for C++"
+description: "Mock/challenge C++, showcase another language's dominance, or suggest improvements for C++ (with love)."
+title: "[Clan] Short summary of your challenge or suggestion"
+labels: ["discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to **cpplove**! Whether you're here to roast C++, drop a challenge from another language, or defend/improve C++, please fill out the sections below.
+
+  - type: textarea
+    id: what_raised
+    attributes:
+      label: "1. What did you raise this issue for?"
+      description: "Summarize the topic, pain point, feature comparison, or debate you want to start."
+      placeholder: "e.g., Compile-time memory safety without runtime overhead, C++ build system fragmentation, error handling ergonomics..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: clan
+    attributes:
+      label: "2. Which clan do you belong to?"
+      description: "Pick your primary language / tribe."
+      options:
+        - "Rust"
+        - "C++"
+        - "C"
+        - "TypeScript / JavaScript"
+        - "Python"
+        - "Functional / Haskell"
+        - "Other"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: intent
+    attributes:
+      label: "3. Are you here to mock/challenge C++ or suggest/defend C++?"
+      options:
+        - "Here to mock or challenge C++ (showcase dominance)"
+        - "Here to suggest improvements for C++ (with love)"
+        - "Here to defend C++ & bring back the glory"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: researched
+    attributes:
+      label: "4. Did you research before raising this issue?"
+      options:
+        - "Yes — I checked modern C++ (C++20/23/26) / references"
+        - "Partially — based on real-world experience"
+        - "No — pure instinct / hot take (ready to be corrected)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "5. References (if researched)"
+      description: "Links to papers (WG21), RFCs, benchmarks, CVEs, Godbolt/Compiler Explorer examples, or blog posts."
+      placeholder: "- https://godbolt.org/...\n- https://en.cppreference.com/..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: challenge_or_suggestion
+    attributes:
+      label: "6. Your Challenge ('Can this happen in C++?') OR Suggestion for C++ (with love)"
+      description: "Drop your code snippet, challenge, or concrete proposal for C++."
+      placeholder: "Challenge: Can C++ guarantee X at compile time without Y?\n\nOR\n\nSuggestion (with love): C++ needs to..."
+    validations:
+      required: true

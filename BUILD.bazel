@@ -1,0 +1,11 @@
+# Root BUILD file for cpplove
+# Add shared package groups, exports, or multi-language test suites here.
+
+test_suite(
+    name = "all_tests",
+    tests = [
+        "//clans/cpp:hello_test",
+        "//clans/python:main_test",
+        "//clans/rust:main_test",
+    ],
+)
